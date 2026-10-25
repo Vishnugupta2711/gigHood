@@ -85,7 +85,7 @@ export default function Settings() {
                     type="number"
                     value={criticalThreshold}
                     onChange={(e) => setCriticalThreshold(Number(e.target.value))}
-                    className="w-full px-4 py-2 border border-stone-200 rounded-lg bg-[#FAFAF8] font-mono text-stone-900 font-bold focus:outline-none focus:border-orange-400 focus:bg-white shadow-sm transition-colors"
+                    className="w-full px-4 py-2 border border-stone-200 rounded-lg bg-[#FAFAF8] font-mono text-stone-900 font-bold focus:outline-hidden focus:border-orange-400 focus:bg-white shadow-xs transition-colors"
                   />
                   <div className="absolute right-4 top-9 text-stone-400 text-xs font-mono">%</div>
                 </div>
@@ -96,7 +96,7 @@ export default function Settings() {
                     type="number"
                     value={alertThreshold}
                     onChange={(e) => setAlertThreshold(Number(e.target.value))}
-                    className="w-full px-4 py-2 border border-stone-200 rounded-lg bg-[#FAFAF8] font-mono text-stone-900 font-bold focus:outline-none focus:border-orange-400 focus:bg-white shadow-sm transition-colors"
+                    className="w-full px-4 py-2 border border-stone-200 rounded-lg bg-[#FAFAF8] font-mono text-stone-900 font-bold focus:outline-hidden focus:border-orange-400 focus:bg-white shadow-xs transition-colors"
                   />
                   <div className="absolute right-4 top-9 text-stone-400 text-xs font-mono">%</div>
                 </div>
@@ -161,7 +161,7 @@ export default function Settings() {
 
         <div className="space-y-6">
           {/* API KEYS */}
-          <div className="bg-gradient-to-br from-[#1c1917] to-[#292524] p-6 rounded-2xl relative overflow-hidden" style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
+          <div className="bg-linear-to-br from-[#1c1917] to-[#292524] p-6 rounded-2xl relative overflow-hidden" style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
             <div className="absolute top-0 right-0 p-4 opacity-10">
               <Key size={64} />
             </div>
@@ -178,7 +178,7 @@ export default function Settings() {
                   </code>
                   <button
                     onClick={() => navigator.clipboard.writeText('kl_live_9428..._xBz')}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-[#2A2622] rounded"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-[#2A2622] rounded-sm"
                   >
                     <Copy size={12} className="text-stone-400" />
                   </button>

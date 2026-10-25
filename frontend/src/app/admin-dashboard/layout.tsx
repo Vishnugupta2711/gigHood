@@ -61,7 +61,7 @@ const Sidebar = () => {
 
   return (
     <div
-      className="w-64 flex flex-col h-screen fixed left-0 top-0 z-[600] overflow-hidden"
+      className="w-64 flex flex-col h-screen fixed left-0 top-0 z-600 overflow-hidden"
       style={{
         background: 'linear-gradient(160deg, #1A1612 0%, #1F1A15 60%, #241E18 100%)',
         borderRight: '1px solid rgba(249,115,22,0.12)',
@@ -126,7 +126,7 @@ const Sidebar = () => {
                     className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 group ${
                       active
                         ? 'text-orange-300'
-                        : 'text-stone-400 hover:text-stone-200 hover:bg-white/[0.04]'
+                        : 'text-stone-400 hover:text-stone-200 hover:bg-white/4'
                     }`}
                     style={
                       active
@@ -150,7 +150,7 @@ const Sidebar = () => {
                       className={`shrink-0 rounded-lg p-1.5 transition-colors ${
                         active
                           ? 'bg-orange-500/20 text-orange-400'
-                          : 'text-stone-500 group-hover:text-stone-300 group-hover:bg-white/[0.06]'
+                          : 'text-stone-500 group-hover:text-stone-300 group-hover:bg-white/6'
                       }`}
                     >
                       <Icon size={14} strokeWidth={2.2} />
@@ -206,13 +206,13 @@ const Sidebar = () => {
       >
         <Link
           href="/admin-dashboard/settings"
-          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-stone-500 hover:text-stone-300 hover:bg-white/[0.04] transition-all text-[11px] font-medium"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-stone-500 hover:text-stone-300 hover:bg-white/4 transition-all text-[11px] font-medium"
         >
           <Settings size={13} /> Settings
         </Link>
         <Link
           href="#"
-          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-stone-500 hover:text-stone-300 hover:bg-white/[0.04] transition-all text-[11px] font-medium"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-stone-500 hover:text-stone-300 hover:bg-white/4 transition-all text-[11px] font-medium"
         >
           <HelpCircle size={13} /> Help
         </Link>
@@ -248,7 +248,7 @@ const Header = () => {
 
   return (
     <div
-      className="sticky top-0 z-[500] w-full flex h-16 items-center px-6 gap-4"
+      className="sticky top-0 z-500 w-full flex h-16 items-center px-6 gap-4"
       style={{
         background: 'rgba(250, 250, 248, 0.88)',
         backdropFilter: 'blur(16px)',
@@ -267,14 +267,14 @@ const Header = () => {
           onChange={e => setSearch(e.target.value)}
           type="text"
           placeholder="Search claims, workers, zones…"
-          className="w-full h-10 pl-11 pr-4 rounded-xl bg-white border border-stone-200 text-[13px] text-stone-800 placeholder-stone-400 focus:outline-none focus:border-orange-300 focus:ring-4 focus:ring-orange-500/10 shadow-sm transition-all"
+          className="w-full h-10 pl-11 pr-4 rounded-xl bg-white border border-stone-200 text-[13px] text-stone-800 placeholder-stone-400 focus:outline-hidden focus:border-orange-300 focus:ring-4 focus:ring-orange-500/10 shadow-xs transition-all"
         />
       </div>
 
       <div className="ml-auto flex items-center gap-2">
         {/* Notifications Only (Removed redundant settings, live badge, and avatar) */}
         <button
-          className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-white border border-stone-200 text-stone-500 hover:text-orange-500 hover:border-orange-200 hover:bg-orange-50 transition-all shadow-sm"
+          className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-white border border-stone-200 text-stone-500 hover:text-orange-500 hover:border-orange-200 hover:bg-orange-50 transition-all shadow-xs"
         >
           <Bell size={18} />
           {alerts > 0 && (

@@ -72,7 +72,7 @@ export default function AuditPage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-black text-[#0F172A]">📜 Compliance Audit Trail</h1>
+          <h1 className="text-2xl font-black text-primary">📜 Compliance Audit Trail</h1>
           <p className="text-sm text-slate-500 mt-1">Immutable ledger · Every AI decision + admin action · RBI / IRDAI ready</p>
         </div>
         <div className="flex gap-2">
@@ -89,7 +89,7 @@ export default function AuditPage() {
           { label: 'Admin Overrides', value: stats.overrides,   icon: '👤', color: '#D97706' },
           { label: 'AI Corrections',  value: stats.corrections, icon: '⚠',  color: '#DC2626' },
         ] as const).map(({ label, value, icon, color }) => (
-          <div key={label} className="bg-white rounded-xl border border-slate-100 p-4 shadow-sm flex items-center gap-3">
+          <div key={label} className="bg-white rounded-xl border border-slate-100 p-4 shadow-xs flex items-center gap-3">
             <div className="text-2xl">{icon}</div>
             <div>
               <p className="text-2xl font-black" style={{ color }}>{value}</p>
@@ -100,7 +100,7 @@ export default function AuditPage() {
       </div>
 
       {/* Table card */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-xs overflow-hidden">
 
         {/* Filter bar */}
         <div className="p-4 border-b border-slate-100 flex items-center gap-3 flex-wrap">
@@ -130,7 +130,7 @@ export default function AuditPage() {
               placeholder="Search entity ID, actor…"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="bg-transparent text-[12px] text-slate-700 outline-none w-48 placeholder:text-slate-400"
+              className="bg-transparent text-[12px] text-slate-700 outline-hidden w-48 placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -159,17 +159,17 @@ export default function AuditPage() {
                   {/* Row */}
                   <div className="px-5 py-3.5 flex items-center gap-4">
                     <span
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold flex-shrink-0 w-36"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 w-36"
                       style={{ background: cfg.bg, color: cfg.text, border: `1px solid ${cfg.border}` }}
                     >
                       <span className="w-1.5 h-1.5 rounded-full" style={{ background: cfg.dot }} />
                       {cfg.icon} {cfg.label}
                     </span>
 
-                    <span className="text-sm font-bold text-slate-900 w-28 flex-shrink-0 font-mono">{log.entity_id}</span>
+                    <span className="text-sm font-bold text-slate-900 w-28 shrink-0 font-mono">{log.entity_id}</span>
 
                     <span
-                      className="text-[11px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
+                      className="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0"
                       style={{
                         background: log.performed_by === 'AI' ? 'rgba(59,130,246,0.08)' : 'rgba(217,119,6,0.08)',
                         color:      log.performed_by === 'AI' ? '#2563EB' : '#D97706',
@@ -179,19 +179,19 @@ export default function AuditPage() {
                     </span>
 
                     {decStr !== null && (
-                      <span className="text-[11px] font-black flex-shrink-0" style={{ color: DEC_COLOR[decStr] ?? '#64748B' }}>
+                      <span className="text-[11px] font-black shrink-0" style={{ color: DEC_COLOR[decStr] ?? '#64748B' }}>
                         → {decStr}
                       </span>
                     )}
 
                     {meta.fraud_score !== undefined && (
-                      <span className="text-[11px] text-slate-500 flex-shrink-0">
+                      <span className="text-[11px] text-slate-500 shrink-0">
                         Score <strong className="text-slate-800">{s(meta.fraud_score)}</strong>
                       </span>
                     )}
 
                     {!!meta.was_correction && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-100 flex-shrink-0">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-100 shrink-0">
                         ⚠ AI corrected
                       </span>
                     )}
@@ -202,8 +202,8 @@ export default function AuditPage() {
                       </span>
                     )}
 
-                    <span className="ml-auto text-[11px] text-slate-400 flex-shrink-0">{timeAgo(log.created_at)}</span>
-                    <span className="text-slate-300 text-xs flex-shrink-0 transition-transform duration-150"
+                    <span className="ml-auto text-[11px] text-slate-400 shrink-0">{timeAgo(log.created_at)}</span>
+                    <span className="text-slate-300 text-xs shrink-0 transition-transform duration-150"
                       style={{ transform: isOpen ? 'rotate(180deg)' : 'none' }}>▾</span>
                   </div>
 
@@ -245,7 +245,7 @@ export default function AuditPage() {
                                   const lbl = key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
                                   return (
                                     <div key={key} className="flex items-center gap-2">
-                                      <span className="text-[10px] text-slate-500 w-44 flex-shrink-0 truncate">{lbl}</span>
+                                      <span className="text-[10px] text-slate-500 w-44 shrink-0 truncate">{lbl}</span>
                                       <div className="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
                                         <div className="h-full rounded-full" style={{ width: `${Math.min(v, 100)}%`, background: bc }} />
                                       </div>

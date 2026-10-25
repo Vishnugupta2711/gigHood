@@ -7,6 +7,7 @@ import type { LayerProps } from "react-map-gl/maplibre";
 import type { FeatureCollection, Polygon } from "geojson";
 
 import "maplibre-gl/dist/maplibre-gl.css";
+import "@/lib/maplibreWorker";
 import { Navigation } from "lucide-react";
 
 const MAP_STYLE = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";

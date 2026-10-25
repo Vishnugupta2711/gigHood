@@ -246,18 +246,13 @@ Source-of-truth order:
 
 ## 9) Ready-to-Run Checklist (Main Branch)
 
-Backend:
+Docker-only (never install or run dependencies on the host):
 
-1. `python --version` inside repo venv is 3.11.x
-2. `pip install -r backend/requirements.txt` succeeds
-3. `uvicorn backend.main:app --reload --host 0.0.0.0 --port 8001` starts
-
-Frontend:
-
-1. `cd frontend && npm ci` succeeds
-2. `npm run lint` has no errors
-3. `npm run build` succeeds
-4. `npm run dev` boots at `http://localhost:3000`
+1. `docker compose up --build` builds both images and starts the stack
+2. `docker compose run --rm backend-test` passes
+3. `docker compose run --rm frontend npm run lint` has no errors
+4. `docker compose run --rm frontend npm run build` succeeds
+5. frontend boots at `http://localhost:3000`, backend at `http://localhost:8001`
 
 Integration smoke:
 

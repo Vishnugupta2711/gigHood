@@ -1,11 +1,16 @@
-FROM node:20-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+# Run as the image's unprivileged node user; .next is pre-created so the compose volume inherits that ownership
+RUN chown node:node /app
+USER node
+
+COPY --chown=node:node package*.json ./
 RUN npm ci
 
-COPY . .
+COPY --chown=node:node . .
+RUN mkdir -p .next
 
 EXPOSE 3000
 

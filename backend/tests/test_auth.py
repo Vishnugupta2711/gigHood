@@ -8,7 +8,7 @@ import uuid
 client = TestClient(app)
 
 def test_jwt_encoding_decoding():
-    """Verify python-jose properly encrypts and decrypts our UUID strings"""
+    """Verify PyJWT properly encrypts and decrypts our UUID strings"""
     test_uuid = str(uuid.uuid4())
     token = create_jwt(test_uuid)
     

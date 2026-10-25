@@ -139,7 +139,7 @@ export default function FinancialKPIs() {
                 {/* Progress bar */}
                 <div className="h-1 w-full rounded-full bg-stone-100 overflow-hidden">
                   <div
-                    className={`h-full rounded-full bg-gradient-to-r ${accent.bar} transition-all duration-700`}
+                    className={`h-full rounded-full bg-linear-to-r ${accent.bar} transition-all duration-700`}
                     style={{ width: `${item.pct}%` }}
                   />
                 </div>

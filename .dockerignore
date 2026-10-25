@@ -14,3 +14,9 @@ env/
 .github/
 mobile/
 admin/
+frontend/
+node_modules/
+graphify-out/
+backend/.env
+backend/firebase-credentials.json
+.env*

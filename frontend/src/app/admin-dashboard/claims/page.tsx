@@ -115,7 +115,7 @@ export default function Claims() {
                 <select
                   value={val}
                   onChange={(e) => set(e.target.value)}
-                  className="appearance-none bg-white border border-stone-200 rounded-xl px-4 py-2 pr-8 text-xs font-semibold text-stone-700 cursor-pointer focus:outline-none focus:border-orange-300 shadow-sm"
+                  className="appearance-none bg-white border border-stone-200 rounded-xl px-4 py-2 pr-8 text-xs font-semibold text-stone-700 cursor-pointer focus:outline-hidden focus:border-orange-300 shadow-xs"
                 >
                   {opts.map((o) => <option key={o}>{o}</option>)}
                 </select>

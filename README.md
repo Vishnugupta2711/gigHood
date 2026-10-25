@@ -59,23 +59,22 @@ gigHood/
 
 ## Prerequisites
 
-1. Python 3.11+
-2. Node.js 20+
-3. npm 10+
-4. Docker Desktop (optional for full stack run)
+1. Docker Desktop
+
+gigHood runs **only in Docker**. Do not install Python or Node dependencies on the host (no `venv`, `pip install`, `npm ci` or `npm run`): containers keep vulnerable or malicious packages away from your machine.
 
 ## Quick Setup (Docker)
 
-The recommended way to run gigHood locally is using Docker Compose. This pulls the pre-built multi-arch images from GHCR.
+Build the images from source (picks up the current, patched dependencies) and start the stack:
 
+```bash
+docker compose up --build
+```
+
+To use the pre-built images from GHCR instead:
 ```bash
 docker compose pull
 docker compose up
-```
-
-Alternatively, to build the images locally from source:
-```bash
-docker compose up --build
 ```
 
 ## Environment Variables
@@ -97,24 +96,11 @@ Use example files to bootstrap local setup:
 
 ## Run Locally
 
-### Backend
-
 ```bash
-# one-time setup (if venv is missing)
-python3.11 -m venv venv
-
-source venv/bin/activate
-pip install -r backend/requirements.txt
-uvicorn backend.main:app --reload --host 0.0.0.0 --port 8001
+docker compose up --build
 ```
 
-### Frontend
-
-```bash
-cd frontend
-npm ci 
-npm run dev
-```
+Backend and frontend source folders are mounted into the containers, so code edits reload without rebuilding. Rebuild (`--build`) after changing `backend/requirements.txt` or `frontend/package*.json`. Ports are bound to `127.0.0.1` only.
 
 ## Local URLs
 
@@ -124,18 +110,17 @@ npm run dev
 
 ## Validation Commands
 
-To ensure system integrity, run tests from the repository root:
+To ensure system integrity, run the backend tests inside the container:
 
 ```bash
-source venv/bin/activate && PYTHONPATH=. pytest
+docker compose run --rm backend-test
 ```
 
 To validate the frontend build:
 
 ```bash
-cd frontend
-npm run lint
-npm run build
+docker compose run --rm frontend npm run lint
+docker compose run --rm frontend npm run build
 ```
 
 ## Python Runtime Pinning

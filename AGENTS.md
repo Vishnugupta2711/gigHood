@@ -126,6 +126,7 @@ Rules:
 	- preview: prefer `NEXT_PUBLIC_API_URL_PREVIEW`, fallback `NEXT_PUBLIC_API_URL`
 	- production: use `NEXT_PUBLIC_API_URL`
 4. avoid hardcoded environment URLs in code
+5. Docker-only: never install or run project dependencies on the host (no host `npm install`/`npm ci`/`npm run`, `pip install`, `venv`, `uvicorn` or `pytest`). Everything runs through `docker compose`, so vulnerable or malicious packages stay inside containers. Do not recreate `venv/`, `frontend/node_modules/` or `frontend/.next/` on the host.
 
 ## 6) Engineering Rules
 
@@ -162,9 +163,9 @@ Conflict resolution priority:
 
 ## 9) Validation Checklist Before Push
 
-1. backend: `pytest`
+1. backend: `docker compose run --rm backend-test`
 2. backend syntax/smoke checks for touched modules
-3. frontend: `npm run lint` and `npm run build` in `frontend/`
+3. frontend: `docker compose run --rm frontend npm run lint` and `docker compose run --rm frontend npm run build`
 4. verify worker + admin route behavior for touched flows
 5. verify docs updated and consistent with code
 

@@ -7,7 +7,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "8001:8001"
+      - "127.0.0.1:8001:8001"
     volumes:
       - ./backend:/app/backend
       - ./dataset:/app/dataset
@@ -18,6 +18,20 @@ services:
       - PYTHONPATH=/app
     command: [ "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8001" ]
 
+  # ── Backend tests ──────────────────── docker compose run --rm backend-test ──
+  # No env_file: tests must never see real keys (Razorpay, LLMs, Neo4j); root conftest mocks Supabase.
+  backend-test:
+    image: ghcr.io/kr1shnasomani/gighood-backend:latest
+    profiles: [ "test" ]
+    volumes:
+      - ./backend:/app/backend
+      - ./dataset:/app/dataset
+      - ./conftest.py:/app/conftest.py:ro
+      - ./pytest.ini:/app/pytest.ini:ro
+    environment:
+      - PYTHONPATH=/app
+    command: [ "pytest", "-q", "-p", "no:cacheprovider" ]
+
   # ── Frontend UI ─────────────────────────────────────────────── port 3000 ──
   frontend:
     container_name: gighood_frontend
@@ -26,7 +40,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       - backend
     environment:

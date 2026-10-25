@@ -2,7 +2,8 @@ from datetime import datetime, timedelta, timezone
 from typing import Dict
 import logging
 
-from jose import jwt, JWTError, ExpiredSignatureError
+import jwt
+from jwt import ExpiredSignatureError, InvalidTokenError
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 
@@ -57,7 +58,7 @@ def decode_jwt(token: str) -> Dict:
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    except JWTError:
+    except InvalidTokenError:
         logger.warning("Invalid JWT token")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

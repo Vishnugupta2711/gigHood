@@ -31,9 +31,9 @@ export default function ThresholdDriftChart() {
   }, []);
 
   return (
-    <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm mt-6">
+    <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-xs mt-6">
       <div className="mb-4">
-        <h2 className="text-lg font-semibold text-[#0F172A]">
+        <h2 className="text-lg font-semibold text-primary">
           Threshold Drift Analytics
         </h2>
         <p className="text-xs text-slate-500 mt-1">

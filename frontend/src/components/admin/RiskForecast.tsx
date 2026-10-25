@@ -49,8 +49,8 @@ export default function RiskForecastPanel() {
             {[...Array(4)].map((_, i) => (
               <div key={i} className="animate-pulse">
                 <div className="flex justify-between mb-1.5">
-                  <div className="h-3 w-20 bg-stone-100 rounded" />
-                  <div className="h-3 w-8 bg-stone-100 rounded" />
+                  <div className="h-3 w-20 bg-stone-100 rounded-sm" />
+                  <div className="h-3 w-8 bg-stone-100 rounded-sm" />
                 </div>
                 <div className="h-2 w-full bg-stone-100 rounded-full" />
               </div>
@@ -76,7 +76,7 @@ export default function RiskForecastPanel() {
                   </div>
                   <div className="w-full bg-stone-100 rounded-full h-2 overflow-hidden">
                     <div
-                      className={`h-full rounded-full bg-gradient-to-r ${barGrad} transition-all duration-700`}
+                      className={`h-full rounded-full bg-linear-to-r ${barGrad} transition-all duration-700`}
                       style={{ width: `${item.risk}%` }}
                     />
                   </div>

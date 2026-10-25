@@ -172,7 +172,7 @@ export default function FraudNetworkGraph({ data, meta }: { data: NetworkGraph; 
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-[#F2F4F8] shadow-sm overflow-hidden">
+    <div className="rounded-2xl border border-slate-200 bg-[#F2F4F8] shadow-xs overflow-hidden">
       <div className="px-6 pt-5 pb-3 flex items-center justify-between">
         <div>
           <h3 className="text-[28px] leading-tight font-semibold text-[#1A2538]">Fraud Relationship Network Graph</h3>
@@ -214,7 +214,7 @@ export default function FraudNetworkGraph({ data, meta }: { data: NetworkGraph; 
         ) : (
           <div className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-4">
             <div ref={containerRef} className="relative w-full h-[560px] rounded-xl bg-[#F2F4F8] overflow-hidden border border-slate-200">
-              <div className="absolute top-3 left-3 z-10 rounded-lg bg-white/90 border border-slate-200 px-3 py-2 text-[11px] text-slate-600 shadow-sm space-y-1">
+              <div className="absolute top-3 left-3 z-10 rounded-lg bg-white/90 border border-slate-200 px-3 py-2 text-[11px] text-slate-600 shadow-xs space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#3B82F6]" />
                   Worker
@@ -308,7 +308,7 @@ export default function FraudNetworkGraph({ data, meta }: { data: NetworkGraph; 
               <button
                 type="button"
                 onClick={zoomIn}
-                className="w-9 h-9 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-lg leading-none font-bold hover:bg-white shadow-sm"
+                className="w-9 h-9 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-lg leading-none font-bold hover:bg-white shadow-xs"
                 aria-label="Zoom in"
               >
                 +
@@ -316,7 +316,7 @@ export default function FraudNetworkGraph({ data, meta }: { data: NetworkGraph; 
               <button
                 type="button"
                 onClick={zoomOut}
-                className="w-9 h-9 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-lg leading-none font-bold hover:bg-white shadow-sm"
+                className="w-9 h-9 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-lg leading-none font-bold hover:bg-white shadow-xs"
                 aria-label="Zoom out"
               >
                 -
@@ -324,7 +324,7 @@ export default function FraudNetworkGraph({ data, meta }: { data: NetworkGraph; 
               <button
                 type="button"
                 onClick={() => zoomToFitGraph(500)}
-                className="w-9 h-9 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-xs font-bold hover:bg-white shadow-sm"
+                className="w-9 h-9 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-xs font-bold hover:bg-white shadow-xs"
                 aria-label="Fit graph"
               >
                 []
@@ -332,7 +332,7 @@ export default function FraudNetworkGraph({ data, meta }: { data: NetworkGraph; 
               <button
                 type="button"
                 onClick={recenterAndReheat}
-                className="w-9 h-9 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-xs font-bold hover:bg-white shadow-sm"
+                className="w-9 h-9 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-xs font-bold hover:bg-white shadow-xs"
                 aria-label="Recenter graph"
               >
                 o

@@ -80,7 +80,7 @@ export default function LiveZoneMonitor() {
               <div className="flex items-center gap-2 mb-1.5">
                 <div className="flex-1 h-1.5 bg-white/80 rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full bg-gradient-to-r ${barColor}`}
+                    className={`h-full rounded-full bg-linear-to-r ${barColor}`}
                     style={{ width: `${barPct}%` }}
                   />
                 </div>

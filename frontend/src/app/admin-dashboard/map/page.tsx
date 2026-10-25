@@ -3,8 +3,9 @@
 import { useEffect, useState, useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import dynamic from 'next/dynamic'
-import { cellToLatLng, isValidCell } from 'h3-js'
+import { cellToBoundary, cellToLatLng, isValidCell } from 'h3-js'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import '@/lib/maplibreWorker'
 
 import {
   fetchLiveZones,
@@ -13,7 +14,8 @@ import {
 import { Home, ChevronRight, AlertTriangle, TrendingUp } from 'lucide-react'
 
 import { Map as MapLibre } from 'react-map-gl/maplibre'
-import { H3HexagonLayer } from '@deck.gl/geo-layers'
+// PolygonLayer + h3-js instead of @deck.gl/geo-layers, which pulls in vulnerable 3D-tile/texture loaders
+import { PolygonLayer } from '@deck.gl/layers'
 
 const DeckGL = dynamic(() => import('@deck.gl/react').then((m) => m.default), {
   ssr: false,
@@ -188,15 +190,14 @@ export default function MapPage() {
   }, [validZones])
 
   const mapLayer = useMemo(() => {
-    return new H3HexagonLayer({
+    return new PolygonLayer<HexZone>({
       id: 'h3-zones',
       data: validZones,
       pickable: true,
-      wireframe: false,
       filled: true,
+      stroked: true,
       extruded: false,
-      elevationScale: 0,
-      getHexagon: (d: HexZone) => String(d.h3_index),
+      getPolygon: (d: HexZone) => cellToBoundary(String(d.h3_index), true),
       getFillColor: (d: HexZone) => dciColor(d.dci_score ?? 0, 170),
       getLineColor: [255, 255, 255, 40],
       lineWidthMinPixels: 1,
@@ -300,7 +301,7 @@ export default function MapPage() {
       <div className="relative rounded-2xl overflow-hidden bg-stone-900" style={{ height: 560, boxShadow: '0 4px 40px rgba(0,0,0,0.25)' }}>
 
         {/* ── TOP-LEFT: Map config ── */}
-        <div className="absolute top-4 left-4 z-[400] w-52" style={glassCard}>
+        <div className="absolute top-4 left-4 z-400 w-52" style={glassCard}>
           <div className="px-4 pt-3 pb-1">
             <p className="text-[9px] font-black text-orange-400 uppercase tracking-[0.2em]">Map Configuration</p>
           </div>
@@ -313,7 +314,7 @@ export default function MapPage() {
         </div>
 
         {/* ── LEFT-MID: DCI stats ── */}
-        <div className="absolute top-[110px] left-4 z-[400] w-52" style={glassCard}>
+        <div className="absolute top-[110px] left-4 z-400 w-52" style={glassCard}>
           <div className="px-4 pt-3 pb-1">
             <p className="text-[9px] font-black text-orange-400 uppercase tracking-[0.2em]">DCI Heatmap</p>
           </div>
@@ -335,7 +336,7 @@ export default function MapPage() {
               {zoneStats.barData.map((h, i) => (
                 <div
                   key={i}
-                  className="flex-1 rounded-sm"
+                  className="flex-1 rounded-xs"
                   style={{
                     height: `${Math.max(4, h * 32)}px`,
                     background: i >= 5 ? '#ef4444' : i >= 3 ? '#f97316' : 'rgba(255,255,255,0.15)',
@@ -347,7 +348,7 @@ export default function MapPage() {
         </div>
 
         {/* ── TOP-RIGHT: Zone performance ── */}
-        <div className="absolute top-4 right-4 z-[400] w-56" style={glassCard}>
+        <div className="absolute top-4 right-4 z-400 w-56" style={glassCard}>
           <div className="px-4 pt-3 pb-1">
             <p className="text-[9px] font-black text-orange-400 uppercase tracking-[0.2em]">Zone Performance</p>
           </div>
@@ -378,7 +379,7 @@ export default function MapPage() {
         {/* ── Critical alert popover ── */}
         {alertZone && (
           <div
-            className="absolute z-[450] cursor-pointer bottom-4 right-4"
+            className="absolute z-450 cursor-pointer bottom-4 right-4"
             onClick={() => setAlertZone(null)}
             title="Click to dismiss"
           >
@@ -402,7 +403,7 @@ export default function MapPage() {
         )}
 
         {/* ── Legend ── */}
-        <div className="absolute bottom-4 left-4 z-[400]" style={{ ...glassCard, padding: '8px 16px' }}>
+        <div className="absolute bottom-4 left-4 z-400" style={{ ...glassCard, padding: '8px 16px' }}>
           <div className="flex gap-4 text-xs">
             <span className="text-emerald-400 font-semibold">● Stable</span>
             <span className="font-semibold" style={{ color: '#f97316' }}>● Elevated</span>
@@ -444,7 +445,7 @@ export default function MapPage() {
         )}
 
         {zonesLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/40 z-[500]">
+          <div className="absolute inset-0 flex items-center justify-center bg-black/40 z-500">
             <div className="w-10 h-10 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"
                  style={{ boxShadow: '0 0 16px rgba(249,115,22,0.3)' }} />
           </div>
@@ -478,7 +479,7 @@ export default function MapPage() {
                     <span className={`text-[13px] font-black ${row.color}`}>{row.value}</span>
                   </div>
                   <div className="h-1.5 bg-stone-100 rounded-full overflow-hidden">
-                    <div className={`h-full rounded-full bg-gradient-to-r ${row.bar}`} style={{ width: `${pct}%` }} />
+                    <div className={`h-full rounded-full bg-linear-to-r ${row.bar}`} style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               )

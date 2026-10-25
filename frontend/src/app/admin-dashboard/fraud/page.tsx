@@ -149,7 +149,7 @@ export default function FraudMonitor() {
 
       {/* METRICS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        <div className="bg-gradient-to-br from-[#1c1917] to-[#292524] text-white p-5 rounded-2xl relative overflow-hidden"
+        <div className="bg-linear-to-br from-[#1c1917] to-[#292524] text-white p-5 rounded-2xl relative overflow-hidden"
              style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
           <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full"
                style={{ background: 'radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 60%)' }} />
@@ -164,19 +164,19 @@ export default function FraudMonitor() {
         <div style={cardStyle} className="p-5">
           <div className="text-[10px] font-bold text-stone-400 uppercase tracking-[0.15em] mb-2">Mock Locations (24H)</div>
           <div className="text-3xl font-black text-red-600 font-mono">{metrics?.mock_locations_24h ?? 0}</div>
-          <div className="text-[11px] font-semibold text-red-500 mt-2 bg-red-50 w-fit px-2 py-0.5 rounded border border-red-100">Live signal feed</div>
+          <div className="text-[11px] font-semibold text-red-500 mt-2 bg-red-50 w-fit px-2 py-0.5 rounded-sm border border-red-100">Live signal feed</div>
         </div>
 
         <div style={cardStyle} className="p-5">
           <div className="text-[10px] font-bold text-stone-400 uppercase tracking-[0.15em] mb-2">Velocity Violations</div>
           <div className="text-3xl font-black text-amber-600 font-mono">{metrics?.velocity_violations ?? 0}</div>
-          <div className="text-[11px] font-semibold text-stone-500 mt-2 bg-stone-50 w-fit px-2 py-0.5 rounded border border-stone-100">Live anomaly counter</div>
+          <div className="text-[11px] font-semibold text-stone-500 mt-2 bg-stone-50 w-fit px-2 py-0.5 rounded-sm border border-stone-100">Live anomaly counter</div>
         </div>
 
         <div style={cardStyle} className="p-5">
           <div className="text-[10px] font-bold text-stone-400 uppercase tracking-[0.15em] mb-2">Auto-Blocked Devices</div>
           <div className="text-3xl font-black text-stone-900 font-mono">{metrics?.blacklisted_devices ?? 0}</div>
-          <div className="text-[11px] font-semibold text-emerald-600 mt-2 bg-emerald-50 w-fit px-2 py-0.5 rounded border border-emerald-100">Active protection</div>
+          <div className="text-[11px] font-semibold text-emerald-600 mt-2 bg-emerald-50 w-fit px-2 py-0.5 rounded-sm border border-emerald-100">Active protection</div>
         </div>
       </div>
 
@@ -186,7 +186,7 @@ export default function FraudMonitor() {
         <div className="xl:col-span-2 p-6" style={cardStyle}>
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-[14px] font-bold text-stone-900 tracking-tight">Fraud Signal Distribution</h2>
-            <div className="w-6 h-6 rounded bg-orange-50 flex items-center justify-center text-orange-500 border border-orange-100">
+            <div className="w-6 h-6 rounded-sm bg-orange-50 flex items-center justify-center text-orange-500 border border-orange-100">
               <Zap size={12} />
             </div>
           </div>
@@ -199,7 +199,7 @@ export default function FraudMonitor() {
                 </div>
                 <div className="w-full bg-stone-100 h-1.5 rounded-full overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-orange-400 to-orange-500 transition-all duration-700"
+                    className="h-full rounded-full bg-linear-to-r from-orange-400 to-orange-500 transition-all duration-700"
                     style={{ width: `${item.value}%` }}
                   />
                 </div>
@@ -243,7 +243,7 @@ export default function FraudMonitor() {
             id="graph-city-filter"
             value={graphCityFilter}
             onChange={(e) => setGraphCityFilter(e.target.value)}
-            className="border border-stone-200 rounded-lg px-3 py-1.5 text-xs font-semibold bg-stone-50 text-stone-700 focus:outline-none focus:border-orange-300"
+            className="border border-stone-200 rounded-lg px-3 py-1.5 text-xs font-semibold bg-stone-50 text-stone-700 focus:outline-hidden focus:border-orange-300"
           >
             <option value="ALL">All Networks</option>
             {[...new Set(zones.map((z) => z.city).filter(Boolean))].map((city) => (

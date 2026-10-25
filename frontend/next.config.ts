@@ -4,19 +4,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
 
-  // Transpile deck.gl and maplibre ESM packages so Turbopack can bundle them
+  // Transpile deck.gl ESM packages so Turbopack can bundle them (not maplibre-gl: transpiling v6 breaks its worker URL)
   transpilePackages: [
-    'deck.gl',
     '@deck.gl/core',
     '@deck.gl/layers',
-    '@deck.gl/geo-layers',
     '@deck.gl/react',
-    '@deck.gl/aggregation-layers',
-    '@deck.gl/extensions',
-    '@deck.gl/mesh-layers',
     '@luma.gl/core',
     '@luma.gl/webgl',
-    'maplibre-gl',
   ],
 
   experimental: {

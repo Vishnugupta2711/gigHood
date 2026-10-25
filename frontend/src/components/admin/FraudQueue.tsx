@@ -82,7 +82,7 @@ export default function FraudQueue() {
               onClick={() => setActiveTab(tab)}
               className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all ${
                 activeTab === tab
-                  ? 'bg-orange-500 text-white shadow-sm'
+                  ? 'bg-orange-500 text-white shadow-xs'
                   : 'text-stone-500 hover:text-stone-800'
               }`}
             >
@@ -147,7 +147,7 @@ export default function FraudQueue() {
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-2.5 min-w-[80px]">
                       <div className="flex-1 h-1.5 bg-stone-100 rounded-full overflow-hidden">
-                        <div className={`h-full rounded-full bg-gradient-to-r ${fraudBarColor} transition-all`}
+                        <div className={`h-full rounded-full bg-linear-to-r ${fraudBarColor} transition-all`}
                              style={{ width: `${fraudPct}%` }} />
                       </div>
                       <span className={`text-[11px] font-bold min-w-[22px] ${

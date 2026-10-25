@@ -228,7 +228,7 @@ export default function ActivePoliciesPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="bg-gradient-to-br from-[#1c1917] to-[#292524] text-white p-6 rounded-2xl relative overflow-hidden flex flex-col" style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
+        <div className="bg-linear-to-br from-[#1c1917] to-[#292524] text-white p-6 rounded-2xl relative overflow-hidden flex flex-col" style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
           <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full" style={{ background: 'radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 60%)' }} />
           <div>
             <p className="text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1 flex items-center gap-2">
@@ -255,8 +255,8 @@ export default function ActivePoliciesPage() {
               <p className="text-[11px] text-stone-500 font-semibold mt-0.5">Monthly premiums vs. payouts triggered</p>
             </div>
             <div className="flex gap-4 text-[10px] font-black text-stone-400 tracking-widest uppercase mt-0.5">
-              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded shadow-sm bg-gradient-to-b from-stone-300 to-stone-200" /> PREMIUMS</span>
-              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded shadow-sm bg-gradient-to-b from-orange-500 to-orange-400" /> PAYOUTS</span>
+              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm shadow-xs bg-linear-to-b from-stone-300 to-stone-200" /> PREMIUMS</span>
+              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm shadow-xs bg-linear-to-b from-orange-500 to-orange-400" /> PAYOUTS</span>
             </div>
           </div>
           <PayoutChart data={chartData} />

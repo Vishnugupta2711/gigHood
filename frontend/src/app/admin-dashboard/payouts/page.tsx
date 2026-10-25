@@ -60,7 +60,7 @@ export default function PayoutSummaryPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         
         {/* Payout volume card */}
-        <div className="bg-gradient-to-br from-[#1c1917] to-[#292524] text-white p-6 rounded-2xl relative overflow-hidden"
+        <div className="bg-linear-to-br from-[#1c1917] to-[#292524] text-white p-6 rounded-2xl relative overflow-hidden"
              style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
           <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full"
                style={{ background: 'radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 60%)' }} />

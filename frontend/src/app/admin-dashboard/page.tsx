@@ -243,7 +243,7 @@ export default function AdminOverviewPage() {
               {/* Bar */}
               <div className="h-2.5 w-full bg-stone-100 rounded-full overflow-hidden">
                 <div
-                  className={`h-full rounded-full bg-gradient-to-r ${band.barColor} transition-all duration-700`}
+                  className={`h-full rounded-full bg-linear-to-r ${band.barColor} transition-all duration-700`}
                   style={{ width: `${band.pct}%` }}
                 />
               </div>
